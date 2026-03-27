@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Rama Fitness Chandigarh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --red: #e8200c;
+      --red-dark: #b01508;
+      --gold: #c9a84c;
+      --white: #f5f0e8;
+      --gray: #1a1a1a;
+      --gray2: #2a2a2a;
+      --text-muted: #888;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,32,12,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .6rem 1.6rem;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background .25s;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 10rem 4rem 6rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gray2);
+    }
+
+    .page-hero::before {
+      content: 'ABOUT';
+      position: absolute;
+      right: -2rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18rem;
+      color: rgba(232,32,12,.04);
+      line-height: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .page-hero-inner {
+      max-width: 700px;
+    }
+
+    .breadcrumb {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb a {
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .page-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: .92;
+      letter-spacing: .02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .page-hero h1 span { color: var(--red); }
+
+    .page-hero p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #999;
+      line-height: 1.8;
+      max-width: 550px;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 4rem; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: .02em;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .section-title span { color: var(--red); }
+
+    /* ── STORY SECTION ── */
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .story-visual {
+      position: relative;
+    }
+
+    .story-main-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--gray);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-main-img svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .story-accent-card {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      background: var(--red);
+      padding: 1.8rem 2rem;
+      min-width: 200px;
+    }
+
+    .story-accent-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .story-accent-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin-top: .2rem;
+    }
+
+    .story-decor {
+      position: absolute;
+      top: -1.5rem;
+      left: -1.5rem;
+      width: 80px;
+      height: 80px;
+      border: 3px solid var(--red);
+      opacity: .4;
+    }
+
+    .story-content {}
+
+    .story-text {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #aaa;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .story-text strong { color: var(--white); font-weight: 500; }
+
+    .story-highlight {
+      border-left: 3px solid var(--red);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    /* ── VALUES ── */
+    .values { background: var(--gray); }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .values-header .section-label { justify-content: center; }
+    .values-header .section-label::before { display: none; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .value-card {
+      background: var(--black);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform .35s ease;
+    }
+
+    .value-card:hover::before { transform: scaleX(1); }
+    .value-card:hover { background: #0f0f0f; }
+
+    .value-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .value-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .05em;
+      color: var(--white);
+      margin-bottom: .7rem;
+    }
+
+    .value-desc {
+      font-size: .9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── MILESTONES ── */
+    .milestones {
+      position: relative;
+    }
+
+    .milestones-header {
+      margin-bottom: 4rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.45rem;
+      top: .4rem;
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(232,32,12,.2);
+    }
+
+    .timeline-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .15em;
+      color: var(--red);
+      margin-bottom: .4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .03em;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .timeline-desc {
+      font-size: .9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .milestones-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 5rem;
+      padding: 3rem;
+      background: var(--gray);
+      border-left: 4px solid var(--red);
+    }
+
+    .ms-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .ms-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: .3rem;
+    }
+
+    /* ── FACILITIES ── */
+    .facilities { background: var(--gray); }
+
+    .facilities-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .facility-item {
+      background: var(--black);
+      padding: 1.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color .3s, background .3s;
+    }
+    .facility-item:hover {
+      border-color: var(--red);
+      background: #0f0f0f;
+    }
+
+    .facility-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .facility-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+
+    .facility-desc {
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── MAP / LOCATION ── */
+    .location-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 500px;
+    }
+
+    .location-info {
+      padding: 5rem 4rem;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-items {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(232,32,12,.12);
+      border: 1px solid rgba(232,32,12,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: .2rem;
+    }
+
+    .contact-val {
+      font-size: .95rem;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .location-map {
+      background: var(--gray2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .location-map svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── CTA ── */
+    .cta-banner {
+      background: var(--red);
+      padding: 5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: 'JOIN';
+      position: absolute;
+      right: -1rem; top: -1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14rem;
+      color: rgba(0,0,0,.1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.75);
+      margin-top: .5rem;
+    }
+
+    .btn-white {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 1rem 2.6rem;
+      background: var(--white);
+      color: var(--red);
+      text-decoration: none;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: background .25s;
+      white-space: nowrap;
+    }
+    .btn-white:hover { background: var(--black); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 4rem 4rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--gray2);
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      margin-bottom: .8rem;
+    }
+    .footer-logo span { color: var(--red); }
+
+    .footer-tagline {
+      font-size: .9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-address {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .footer-address strong { color: var(--gold); font-weight: 500; }
+
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .footer-links a {
+      font-size: .9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-hero { padding: 8rem 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      .story { grid-template-columns: 1fr; gap: 3rem; }
+      .story-accent-card { right: 0; bottom: -1.5rem; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .milestones-stats { grid-template-columns: 1fr 1fr; }
+      .facilities-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .facilities-grid { grid-template-columns: 1fr 1fr; }
+      .location-section { grid-template-columns: 1fr; }
+      .location-info { padding: 3rem 1.5rem; }
+      .location-map { height: 300px; }
+      .cta-banner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .milestones-stats { grid-template-columns: 1fr 1fr; }
+      .facilities-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">RAMA <span>FITNESS</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#pricing" class="nav-cta">Join Now</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About Us</div>
+      <h1>OUR<br><span>STORY</span></h1>
+      <p>
+        From a single room of iron to Chandigarh's most-trusted fitness destination — 
+        the Rama Fitness story is one of passion, persistence, and community.
+      </p>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section>
+    <div class="story">
+      <div class="story-visual fade-up">
+        <div class="story-decor"></div>
+        <div class="story-main-img">
+          <svg viewBox="0 0 480 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="600" fill="#111"/>
+            <!-- Stylized gym interior illustration -->
+            <rect x="0" y="0" width="6" height="600" fill="#e8200c" opacity=".5"/>
+            <!-- Equipment silhouettes -->
+            <rect x="60" y="200" width="360" height="18" rx="9" fill="#222"/>
+            <rect x="40" y="172" width="70" height="74" rx="5" fill="#1e1e1e"/>
+            <rect x="370" y="172" width="70" height="74" rx="5" fill="#1e1e1e"/>
+            <rect x="20" y="185" width="36" height="48" rx="3" fill="#2a2a2a"/>
+            <rect x="424" y="185" width="36" height="48" rx="3" fill="#2a2a2a"/>
+            <!-- Person lifting -->
+            <ellipse cx="240" cy="155" rx="32" ry="32" fill="#2a2a2a"/>
+            <rect x="208" y="185" width="64" height="95" rx="7" fill="#2a2a2a"/>
+            <rect x="165" y="198" width="48" height="16" rx="8" fill="#2a2a2a"/>
+            <rect x="267" y="198" width="48" height="16" rx="8" fill="#2a2a2a"/>
+            <rect x="203" y="278" width="30" height="90" rx="7" fill="#2a2a2a"/>
+            <rect x="247" y="278" width="30" height="90" rx="7" fill="#2a2a2a"/>
+            <!-- Decorative shapes -->
+            <polygon points="360,420 460,380 480,480 380,500" fill="#e8200c" opacity=".06"/>
+            <!-- Logo watermark -->
+            <text x="240" y="520" font-family="sans-serif" font-size="80" font-weight="900"
+              fill="rgba(232,32,12,0.07)" text-anchor="middle">RF</text>
+            <text x="240" y="570" font-family="sans-serif" font-size="13" fill="#444"
+              text-anchor="middle" letter-spacing="5">EST. 2014</text>
+            <!-- grid lines -->
+            <line x1="0" y1="100" x2="480" y2="100" stroke="#1c1c1c" stroke-width="1"/>
+            <line x1="0" y1="400" x2="480" y2="400" stroke="#1c1c1c" stroke-width="1"/>
+            <line x1="120" y1="0" x2="120" y2="600" stroke="#1c1c1c" stroke-width="1"/>
+            <line x1="360" y1="0" x2="360" y2="600" stroke="#1c1c1c" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="story-accent-card">
+          <div class="story-accent-num">10+</div>
+          <div class="story-accent-label">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="story-content fade-up">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">BUILT ON <span>IRON</span><br>AND HEART</h2>
+
+        <p class="story-text">
+          Rama Fitness was founded in <strong>2014</strong> in the heart of Chandigarh 
+          with a single, clear belief — that every person, regardless of age, background, 
+          or fitness level, deserves access to world-class training.
+        </p>
+
+        <div class="story-highlight">
+          "We don't just train bodies. We forge champions — 
+          one rep, one step, one breath at a time."
+        </div>
+
+        <p class="story-text">
+          What started as a compact studio with a handful of members has grown into 
+          <strong>Chandigarh's most trusted fitness destination</strong>, serving over 2,000 active 
+          members across multiple programs — from heavy powerlifting to graceful yoga.
+        </p>
+
+        <p class="story-text">
+          Our team of <strong>15+ certified trainers</strong> brings expertise from national competitions, 
+          sports science academies, and decades of practical experience. Every coach at Rama 
+          Fitness is genuinely invested in your transformation — not just your membership fee.
+        </p>
+
+        <p class="story-text">
+          We are proudly rooted in <strong>Punjab's culture of strength</strong>, and we carry that 
+          spirit into every class, every session, and every conversation on the gym floor.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="values-header fade-up">
+      <div class="section-label">What Drives Us</div>
+      <h2 class="section-title">OUR <span>VALUES</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up">
+        <span class="value-icon">🔥</span>
+        <div class="value-name">Intensity</div>
+        <p class="value-desc">We train hard, recover smart, and never settle for comfortable. Every session is a step forward.</p>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">🤝</span>
+        <div class="value-name">Community</div>
+        <p class="value-desc">We lift each other — literally and figuratively. At Rama Fitness, no one trains alone.</p>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">🎯</span>
+        <div class="value-name">Purpose</div>
+        <p class="value-desc">Every program is built around your goals. We provide tools, trainers, and the structure to achieve.</p>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">🌟</span>
+        <div class="value-name">Excellence</div>
+        <p class="value-desc">From equipment to expertise, we maintain the highest standards so your results speak for themselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section id="milestones">
+    <div class="milestones-header fade-up">
+      <div class="section-label">Our Journey</div>
+      <h2 class="section-title">A DECADE OF <span>MILESTONES</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2014</div>
+        <div class="timeline-title">The Beginning</div>
+        <p class="timeline-desc">Rama Fitness opens its doors in Sector 22, Chandigarh — a 1,200 sq ft studio with 50 founding members, a dream, and a barbell.</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-title">First Expansion</div>
+        <p class="timeline-desc">Overwhelming demand led to our first major expansion — doubling the floor space and adding dedicated cardio and CrossFit zones.</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-title">500+ Members</div>
+        <p class="timeline-desc">Crossed the 500 active members milestone. Launched Yoga and Zumba programs, welcoming an entirely new community of fitness enthusiasts.</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-title">Resilience & Reinvention</div>
+        <p class="timeline-desc">Despite global challenges, we launched virtual training programs, keeping our community strong, connected, and moving.</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-title">State-of-the-Art Upgrade</div>
+        <p class="timeline-desc">Invested in full equipment renovation, premium air conditioning, and a dedicated nutrition consultation wing with in-house dieticians.</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">10 Years & 2000+ Members</div>
+        <p class="timeline-desc">Celebrated our 10th anniversary — now Chandigarh's most-reviewed gym with 2,000+ active members and 15+ expert trainers on the floor daily.</p>
+      </div>
+    </div>
+
+    <div class="milestones-stats fade-up">
+      <div>
+        <div class="ms-num">2,000+</div>
+        <div class="ms-label">Active Members</div>
+      </div>
+      <div>
+        <div class="ms-num">15+</div>
+        <div class="ms-label">Certified Trainers</div>
+      </div>
+      <div>
+        <div class="ms-num">6</div>
+        <div class="ms-label">Programs</div>
+      </div>
+      <div>
+        <div class="ms-num">10+</div>
+        <div class="ms-label">Years Strong</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section class="facilities">
+    <div class="facilities-header fade-up">
+      <div>
+        <div class="section-label">The Space</div>
+        <h2 class="section-title">WORLD-CLASS <span>FACILITIES</span></h2>
+      </div>
+      <p style="font-size:1rem;font-weight:300;color:#999;line-height:1.8;max-width:400px">
+        Our 8,000 sq ft facility is equipped with premium machines, fresh air circulation, 
+        and every amenity needed for a complete fitness journey.
+      </p>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🏋️</div>
+        <div>
+          <div class="facility-name">Free Weights Zone</div>
+          <p class="facility-desc">Dumbbells up to 60kg, Olympic barbells, power racks, and bench press stations.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🚴</div>
+        <div>
+          <div class="facility-name">Cardio Deck</div>
+          <p class="facility-desc">20+ treadmills, spin bikes, ellipticals, and rowing machines with digital displays.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🧘</div>
+        <div>
+          <div class="facility-name">Yoga Studio</div>
+          <p class="facility-desc">Peaceful, dedicated room with mats, props, and natural light for mindful practice.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🔥</div>
+        <div>
+          <div class="facility-name">CrossFit Rig</div>
+          <p class="facility-desc">Full functional fitness rig with pull-up bars, ropes, and kettlebell stations.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🥗</div>
+        <div>
+          <div class="facility-name">Nutrition Corner</div>
+          <p class="facility-desc">In-house dieticians for personalised meal plans, body analysis, and supplement advice.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">🚿</div>
+        <div>
+          <div class="facility-name">Premium Locker Rooms</div>
+          <p class="facility-desc">Separate, clean changing rooms with lockers, hot showers, and complimentary toiletries.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">❄️</div>
+        <div>
+          <div class="facility-name">Climate Controlled</div>
+          <p class="facility-desc">Industrial-grade air conditioning and ventilation system keeps the gym comfortable year-round.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">📹</div>
+        <div>
+          <div class="facility-name">24/7 CCTV Security</div>
+          <p class="facility-desc">Full CCTV coverage and secure access control ensures your safety at all hours.</p>
+        </div>
+      </div>
+      <div class="facility-item fade-up">
+        <div class="facility-icon">📱</div>
+        <div>
+          <div class="facility-name">Free Wi-Fi</div>
+          <p class="facility-desc">High-speed Wi-Fi throughout the facility so you can stream workouts or handle calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <div class="location-section" id="contact">
+    <div class="location-info fade-up">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">VISIT <span>RAMA FITNESS</span></h2>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">Rama Fitness Centre, Sector 22<br>Chandigarh, Punjab — 160022<br>India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+91 98765 43210<br>+91 91234 56789</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">info@ramafitness.in<br>training@ramafitness.in</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Timings</div>
+            <div class="contact-val">Mon–Fri: 5:00 AM – 11:00 PM<br>Saturday: 6:00 AM – 10:00 PM<br>Sunday: 7:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="location-map">
+      <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="500" fill="#111"/>
+        <!-- Grid / map style -->
+        <line x1="0" y1="100" x2="600" y2="100" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="0" y1="200" x2="600" y2="200" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="0" y1="300" x2="600" y2="300" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="0" y1="400" x2="600" y2="400" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="100" y1="0" x2="100" y2="500" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="200" y1="0" x2="200" y2="500" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="300" y1="0" x2="300" y2="500" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="400" y1="0" x2="400" y2="500" stroke="#1c1c1c" stroke-width="1"/>
+        <line x1="500" y1="0" x2="500" y2="500" stroke="#1c1c1c" stroke-width="1"/>
+        <!-- Roads -->
+        <rect x="0" y="240" width="600" height="20" rx="2" fill="#1e1e1e"/>
+        <rect x="290" y="0" width="20" height="500" rx="2" fill="#1e1e1e"/>
+        <rect x="0" y="140" width="600" height="12" rx="2" fill="#1a1a1a"/>
+        <rect x="180" y="0" width="12" height="500" rx="2" fill="#1a1a1a"/>
+        <rect x="420" y="0" width="12" height="500" rx="2" fill="#1a1a1a"/>
+        <!-- Blocks -->
+        <rect x="205" y="155" width="80" height="80" rx="2" fill="#161616"/>
+        <rect x="310" y="155" width="100" height="80" rx="2" fill="#161616"/>
+        <rect x="205" y="265" width="80" height="70" rx="2" fill="#161616"/>
+        <rect x="310" y="265" width="100" height="70" rx="2" fill="#161616"/>
+        <rect x="100" y="155" width="72" height="150" rx="2" fill="#141414"/>
+        <rect x="432" y="155" width="80" height="150" rx="2" fill="#141414"/>
+        <!-- Marker -->
+        <circle cx="300" cy="250" r="30" fill="#e8200c" opacity=".2"/>
+        <circle cx="300" cy="250" r="18" fill="#e8200c"/>
+        <circle cx="300" cy="250" r="7" fill="white"/>
+        <!-- Label -->
+        <rect x="210" y="290" width="180" height="36" rx="4" fill="#e8200c"/>
+        <text x="300" y="313" font-family="sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle" letter-spacing="2">RAMA FITNESS</text>
+        <!-- Chandigarh label -->
+        <text x="300" y="460" font-family="sans-serif" font-size="11" fill="#555" text-anchor="middle" letter-spacing="3">SECTOR 22, CHANDIGARH</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-banner fade-up">
+    <div>
+      <h2 class="cta-title">START YOUR JOURNEY<br>AT RAMA FITNESS</h2>
+      <p class="cta-sub">First session is on us. Come in, meet the team, and feel the difference.</p>
+    </div>
+    <a href="index.html#pricing" class="btn-white">Claim Free Trial</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">RAMA <span>FITNESS</span></div>
+        <p class="footer-tagline">
+          Chandigarh's home of strength, endurance, and transformation. 
+          Where every rep counts and every member matters.
+        </p>
+        <div class="footer-address">
+          <strong>📍 Location</strong><br>
+          Sector 22, Chandigarh<br>
+          Punjab, India — 160022<br><br>
+          <strong>📞 Call Us</strong><br>
+          +91 98765 43210<br><br>
+          <strong>✉ Email</strong><br>
+          info@ramafitness.in
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#trainers">Trainers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Programs</div>
+        <ul class="footer-links">
+          <li><a href="#">Strength Training</a></li>
+          <li><a href="#">CrossFit</a></li>
+          <li><a href="#">Cardio</a></li>
+          <li><a href="#">Yoga</a></li>
+          <li><a href="#">Zumba</a></li>
+          <li><a href="#">Diet Plan</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Timings</div>
+        <ul class="footer-links">
+          <li><a href="#">Mon – Fri: 5 AM – 11 PM</a></li>
+          <li><a href="#">Saturday: 6 AM – 10 PM</a></li>
+          <li><a href="#">Sunday: 7 AM – 8 PM</a></li>
+        </ul>
+        <div style="margin-top:1.5rem">
+          <div class="footer-col-title">Follow Us</div>
+          <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Rama Fitness, Chandigarh. All rights reserved.</span>
+      <span>Built with 💪 in Punjab, India</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
